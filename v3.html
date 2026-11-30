@@ -183,6 +183,7 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
 .skeleton-row{height:40px;border-radius:5px;background:linear-gradient(90deg,#0d1810,#14251a,#0d1810);background-size:200% 100%;animation:shimmer 1.5s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
 .download-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.download-card{padding:22px;display:flex;flex-direction:column;gap:15px}.download-icon{width:34px;height:34px;border:1px solid var(--line-2);border-radius:8px;display:grid;place-items:center;background:var(--green-dim);color:var(--green-2)}.download-icon svg{width:16px;height:16px}.download-card p{color:var(--muted);font-size:11px;line-height:1.6;margin:0}.download-form{display:flex;gap:8px;flex-wrap:wrap}.download-form .field{flex:1;min-width:110px}.download-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.download-note{color:var(--dim);font:400 9px/1.5 var(--mono);display:block}.quick-export{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px}.preset-row{display:flex;gap:6px;flex-wrap:wrap}.preset{border:1px solid var(--line);background:var(--panel-2);border-radius:6px;color:var(--text-2);padding:9px 11px;font:500 10px var(--sans);text-align:left}.preset span{display:block;color:var(--dim);font:400 8px var(--mono);margin-top:2px}.preset:hover{border-color:var(--green-3);color:var(--green-2)}
+.upc-vault-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;margin-bottom:12px;border-color:rgba(0,224,138,.16)}.upc-vault-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.6}.upc-actions{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.upc-actions small{color:var(--dim);font:400 8px var(--mono)}@media(max-width:720px){.upc-vault-card{display:block}.upc-actions{align-items:flex-start;margin-top:12px}}
 .storage-hero{display:flex;align-items:center;gap:25px;padding:21px 24px;margin-bottom:12px;background:linear-gradient(110deg,rgba(16,38,24,.86),rgba(8,16,11,.9))}.storage-ring{position:relative;width:125px;height:125px;flex:0 0 auto}.storage-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring-bg{fill:none;stroke:#14251a;stroke-width:8}.ring-value{fill:none;stroke:var(--green);stroke-width:8;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:293;transition:stroke-dashoffset .7s ease}.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring-center b{font:600 25px var(--display);color:var(--green-2)}.ring-center span{font:400 8px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-top:3px}.storage-copy{flex:1;min-width:0}.storage-copy h2{font:600 23px var(--display);color:var(--green-2);margin:3px 0 4px}.storage-copy p{color:var(--muted);font-size:11px;margin:0 0 12px}.storage-meta{display:flex;gap:19px;flex-wrap:wrap;color:var(--dim);font:400 9px var(--mono)}.storage-meta b{color:var(--text-2);font-weight:500}.storage-thresholds{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:210px}.threshold{border:1px solid var(--line);border-radius:5px;padding:7px 8px;background:rgba(7,14,10,.5)}.threshold span{display:block;color:var(--green-3);font:500 7px var(--mono);letter-spacing:.1em}.threshold b{color:var(--muted);font:500 10px var(--mono)}.threshold.warn span{color:var(--amber)}.threshold.critical span{color:var(--red)}.threshold.full span{color:#ff9c9c}
 .storage-grid{margin-bottom:12px}.capacity-card{padding-bottom:16px}.capacity-card .panel-head{padding-bottom:16px}.capacity-row{padding:0 20px;margin:10px 0 5px}.capacity-row b{color:var(--text);font:500 11px var(--mono)}.capacity-card .meter{margin:0 20px}.capacity-foot{padding:15px 20px 0;color:var(--dim);font:400 8px var(--mono)}.capacity-foot b{color:var(--muted)}.divider{height:1px;background:var(--line);margin:16px 20px 0}.growth-card .panel-head{padding-bottom:10px}.storage-chart{height:145px;padding:4px 16px}.storage-chart svg{width:100%;height:100%;overflow:visible}.alert-card{display:flex;align-items:center;gap:15px;padding:15px 19px}.alert-icon{width:32px;height:32px;border:1px solid rgba(255,196,102,.2);background:rgba(255,196,102,.05);color:var(--amber);border-radius:8px;display:grid;place-items:center;flex:0 0 auto}.alert-icon svg{width:15px;height:15px}.alert-card h2{margin-bottom:3px}.alert-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.alert-card .btn{margin-left:auto;flex:0 0 auto}
 .badge-soft{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:4px;padding:3px 6px;color:var(--dim);font:500 8px var(--mono);letter-spacing:.04em;white-space:nowrap}.badge-soft.green{color:var(--green-3);border-color:var(--line-2)}
@@ -279,7 +280,7 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
     <div class="sidebar-foot">
       <div class="side-status"><span class="status-dot ok"></span><span>VPS</span><b id="side-vps">Online</b></div>
       <div class="side-status"><span class="status-dot ok"></span><span>Supabase</span><b id="side-supabase">Online</b></div>
-      <div class="side-version">EXAUD RICH <b>V3.0</b><br><span>PREVIEW / DEMO DATA</span></div>
+      <div class="side-version">EXAUD RICH <b>V3.0</b><br><span>LIVE-READY / DEMO FALLBACK</span></div>
     </div>
   </aside>
   <div class="sidebar-scrim" id="sidebar-scrim"></div>
@@ -291,7 +292,7 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
         <div class="crumb"><span>EXAUD</span><i>/</i><b id="crumb">Overview</b></div>
       </div>
       <div class="topbar-right">
-        <div class="sync-chip" id="sync-chip"><span class="status-dot ok"></span><span id="sync-chip-text">Live · demo</span></div>
+        <div class="sync-chip" id="sync-chip"><span class="status-dot ok"></span><span id="sync-chip-text">Preview · demo</span></div>
         <span class="top-date" id="top-date"></span>
         <button class="icon-btn" id="refresh-btn" title="Refresh data" aria-label="Refresh data"><svg><use href="#i-refresh"/></svg></button>
         <button class="icon-btn bell" id="bell-btn" aria-label="Notifikasi"><svg><use href="#i-bell"/></svg><i id="bell-count" class="badge" hidden>0</i></button>
@@ -396,6 +397,10 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
           <article class="panel download-card reveal"><div class="download-icon"><svg><use href="#i-calendar"/></svg></div><div><div class="overline">SINGLE DATE</div><h2>Laporan harian</h2><p>Ambil semua record pada satu tanggal, atau hanya item yang dipilih.</p></div><div class="download-form"><label class="field"><span>Tanggal</span><input type="date" id="d-date"></label><label class="field"><span>Format</span><select id="d-format"><option value="csv">CSV</option><option value="txt">TXT</option></select></label></div><div class="download-actions"><button class="btn primary" id="d-date-btn">Download tanggal</button><button class="btn ghost" id="d-selected-btn">Download pilihan</button></div><small class="download-note" id="d-selected-note">—</small></article>
           <article class="panel download-card reveal"><div class="download-icon"><svg><use href="#i-arrow"/></svg></div><div><div class="overline">DATE RANGE</div><h2>Laporan rentang</h2><p>Ekspor rentang tanggal dengan filter status yang sedang aktif.</p></div><div class="download-form"><label class="field"><span>Dari</span><input type="date" id="d-from"></label><label class="field"><span>Sampai</span><input type="date" id="d-to"></label><label class="field"><span>Format</span><select id="d-range-format"><option value="csv">CSV</option><option value="txt">TXT</option></select></label></div><div class="download-actions"><button class="btn primary" id="d-range-btn">Download range</button><button class="btn ghost" id="d-filtered-btn">Semua hasil filter</button></div><small class="download-note">Hanya field non-rahasia: account, status, device, APK, region, source, waktu.</small></article>
         </div>
+        <article class="panel upc-vault-card reveal">
+          <div><div class="overline">ENCRYPTED VAULT</div><h2>UPC vault</h2><p>Admin-only. Username dan payload password/cookie terenkripsi; tidak ada plaintext di halaman publik.</p></div>
+          <div class="upc-actions"><button class="btn primary" id="upc-download"><svg><use href="#i-lock"/></svg><span>Download encrypted UPC</span></button><small id="upc-note">Login admin diperlukan.</small></div>
+        </article>
         <article class="panel quick-export reveal"><div><div class="overline">QUICK ACCESS</div><h2>Recent export presets</h2><p class="muted">Gunakan preset untuk mempercepat pekerjaan operator.</p></div><div class="preset-row"><button class="preset" data-preset="today">Hari ini <span>CSV</span></button><button class="preset" data-preset="yesterday">Kemarin <span>CSV</span></button><button class="preset" data-preset="week">7 hari <span>TXT</span></button><button class="preset" data-preset="month">Bulan ini <span>CSV</span></button></div></article>
       </section>
 
@@ -437,11 +442,11 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
         <div class="settings-grid">
           <article class="panel settings-card reveal"><div class="panel-head"><div><div class="overline">APPEARANCE</div><h2>Interface</h2></div></div><div class="setting-row"><div><b>Compact sidebar</b><small>Mulai dalam keadaan ringkas</small></div><label class="switch"><input type="checkbox" id="set-compact"><i></i></label></div><div class="setting-row"><div><b>Reduced motion</b><small>Matikan animasi dekoratif</small></div><label class="switch"><input type="checkbox" id="set-motion"><i></i></label></div><div class="setting-row"><div><b>Default rows</b><small>Jumlah baris tabel</small></div><select id="set-rows"><option>12</option><option>24</option><option>48</option></select></div></article>
           <article class="panel settings-card reveal"><div class="panel-head"><div><div class="overline">SECURITY POSTURE</div><h2>Admin & data</h2></div><span class="pill warn"><svg><use href="#i-lock"/></svg> PREVIEW</span></div><div class="security-list"><div><span class="sec-ok"><svg><use href="#i-check"/></svg></span><div><b>No sensitive fields</b><small>Hanya metadata non-rahasia yang dirender.</small></div></div><div><span class="sec-ok"><svg><use href="#i-check"/></svg></span><div><b>No service_role in client</b><small>Preview memakai dummy data; tidak ada anon/service key.</small></div></div><div><span class="sec-warn">!</span><div><b>Production admin auth</b><small>Wajib Supabase Auth + RLS sebelum go-live.</small></div></div><div><span class="sec-warn">!</span><div><b>VPS backup job</b><small>Backup browser ini hanya simulasi; job VPS belum diintegrasikan.</small></div></div></div><button class="btn ghost full" id="security-note">Buka security notes</button></article>
-          <article class="panel settings-card reveal"><div class="panel-head"><div><div class="overline">ENVIRONMENT</div><h2>Runtime</h2></div></div><div class="runtime-list"><div><span>Mode</span><b>DEMO / PREVIEW</b></div><div><span>Frontend</span><b>GitHub Pages static</b></div><div><span>Data source</span><b>Embedded dummy + cache</b></div><div><span>Backend</span><b>Supabase Free (read-only baseline)</b></div><div><span>Version</span><b>3.0.0-preview</b></div></div><p class="fineprint">Tidak ada koneksi produksi yang diaktifkan pada preview ini.</p></article>
+          <article class="panel settings-card reveal"><div class="panel-head"><div><div class="overline">ENVIRONMENT</div><h2>Runtime</h2></div></div><div class="runtime-list"><div><span>Mode</span><b>LIVE-READY / DEMO FALLBACK</b></div><div><span>Frontend</span><b>GitHub Pages static</b></div><div><span>Data source</span><b>Supabase view + local cache</b></div><div><span>Backend</span><b>Supabase Free · metadata only</b></div><div><span>Version</span><b>3.0.0</b></div></div><p class="fineprint">Live mode memerlukan sesi admin Supabase; tanpa sesi, dashboard memakai cache demo lokal.</p></article>
         </div>
       </section>
     </div>
-    <footer class="footer"><span>EXAUD RICH V3.0 PREVIEW</span><span>GitHub Pages · Supabase Free · hybrid cache</span><span id="footer-clock">—</span></footer>
+    <footer class="footer"><span>EXAUD RICH V3.0 PREMIUM</span><span>GitHub Pages · Supabase Free · hybrid cache</span><span id="footer-clock">—</span></footer>
   </main>
 </div>
 
@@ -454,13 +459,16 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
  * approved, read-only dashboard view + Auth policy are provisioned.
  */
 window.EXAUD_CONFIG = {
-  mode: "demo",
-  version: "3.0.0-preview",
-  environment: "PREVIEW",
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-  vpsEndpoint: "",
-  demo: true
+  mode: "auto",
+  version: "3.0.0",
+  environment: "PRODUCTION-READY",
+  demo: true,
+  supabaseUrl: "https://xxjwlvjcffctkxfsewkd.supabase.co",
+  supabaseAnonKey: "sb_publishable_Pyng8oO910Y7Cm_BeaQ-zg_228m9cXM",
+  dashboardView: "exaud_rich_metadata",
+  storageRpc: "exaud_rich_storage",
+  upcView: "exaud_rich_upc",
+  authRequired: true
 };
 
 </script>
@@ -505,7 +513,11 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     lastSync: DEMO.sync.lastSync,
     backups: [],
     storage: { ...DEMO.storage },
-    refreshing: false
+    refreshing: false,
+    dataMode: "demo",
+    liveError: "",
+    liveUser: "",
+    vpsStatus: "unknown"
   };
 
   const todayISO = () => {
@@ -528,6 +540,80 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
   const load = (key, fallback) => { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
 
+  const AUTH_KEY = "exaud.rich.auth";
+  function getSession() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch { return null; } }
+  function setSession(value) { try { localStorage.setItem(AUTH_KEY, JSON.stringify(value)); } catch {} }
+  function clearSession() { try { localStorage.removeItem(AUTH_KEY); } catch {} }
+  function supabaseConfigured() { return !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey); }
+  function supabaseHeaders(session, json = false) {
+    const h = { apikey: CONFIG.supabaseAnonKey };
+    if (session?.access_token) h.Authorization = "Bearer " + session.access_token;
+    if (json) h["Content-Type"] = "application/json";
+    return h;
+  }
+  async function signInLive(email, password) {
+    if (!supabaseConfigured()) throw new Error("SUPABASE_NOT_CONFIGURED");
+    const r = await fetch(`${CONFIG.supabaseUrl}/auth/v1/token?grant_type=password`, { method: "POST", headers: supabaseHeaders(null, true), body: JSON.stringify({ email, password }) });
+    if (!r.ok) throw new Error(`AUTH_${r.status}`);
+    const data = await r.json();
+    const session = { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at, email: data.user?.email || email };
+    setSession(session); state.liveUser = session.email; return session;
+  }
+  function signOutLive() { clearSession(); state.liveUser = ""; state.dataMode = "demo"; save(CACHE_KEY, { records: DEMO.records.slice(), savedAt: new Date().toISOString() }); state.records = DEMO.records.slice(); initControls(); renderOverview(); renderRecords(); renderStorage(); renderSync(); notify("Signed out", "Kembali ke cache demo lokal.", "ok"); }
+  function wibDate(iso) {
+    try { const p = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(iso)); const g = t => p.find(x => x.type === t).value; return `${g("year")}-${g("month")}-${g("day")}`; } catch { return todayISO(); }
+  }
+  async function loadLiveData() {
+    if (!supabaseConfigured()) throw new Error("SUPABASE_NOT_CONFIGURED");
+    const session = getSession();
+    if (!session?.access_token) throw new Error("AUTH_REQUIRED");
+    const view = CONFIG.dashboardView || "exaud_rich_metadata";
+    const url = `${CONFIG.supabaseUrl}/rest/v1/${encodeURIComponent(view)}?select=record_id,created_at,status,device,apk,last_updated&order=created_at.desc&limit=5000`;
+    const r = await fetch(url, { headers: supabaseHeaders(session), cache: "no-store" });
+    if (!r.ok) throw new Error(`SUPABASE_${r.status}`);
+    const rows = await r.json();
+    if (!Array.isArray(rows)) throw new Error("SUPABASE_SHAPE");
+    const seen = new Set();
+    const records = rows.map(row => ({
+      id: String(row.record_id || "").slice(0, 80),
+      username: String(row.record_id || "").slice(0, 80),
+      status: (["SUCCESS", "FAILED", "PENDING", "NEEDS_OPERATOR"].includes(String(row.status || "").toUpperCase()) ? String(row.status).toUpperCase() : "PENDING"),
+      date: wibDate(row.created_at),
+      createdAt: row.created_at,
+      device: row.device || "—",
+      apk: row.apk || "—",
+      region: "—",
+      source: "Supabase",
+      synced: true,
+      nonSensitive: true,
+      isLive: true
+    })).filter(r => { if (!r.id || seen.has(r.id)) return false; seen.add(r.id); return true; });
+    if (!records.length) throw new Error("NO_LIVE_ROWS");
+    state.records = records;
+    state.dataMode = "live";
+    state.liveUser = session.email || "admin";
+    state.liveError = "";
+    state.syncReceived = records.length;
+    state.syncFailed = records.filter(r => r.status === "FAILED").length;
+    state.syncPending = records.filter(r => r.status === "PENDING" || r.status === "NEEDS_OPERATOR").length;
+    state.lastSync = records.map(r => r.createdAt).filter(Boolean).sort().slice(-1)[0] || new Date().toISOString();
+    const liveMin = records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"); const liveMax = records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01");
+    state.filters.from = liveMin; state.filters.to = liveMax;
+    save(CACHE_KEY, { records, savedAt: new Date().toISOString(), mode: "live" });
+    try {
+      const sr = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/${encodeURIComponent(CONFIG.storageRpc || "exaud_rich_storage")}`, { method: "POST", headers: supabaseHeaders(session, true), body: "{}" });
+      if (sr.ok) {
+        const st = await sr.json();
+        const dbBytes = Number(st?.db_bytes || 0), fileBytes = Number(st?.file_bytes || 0);
+        if (dbBytes > 0) state.storage.dbUsedMB = dbBytes / 1048576;
+        if (fileBytes >= 0) state.storage.fileUsedMB = fileBytes / 1048576;
+        state.storage.checkedAt = st?.checked_at || new Date().toISOString();
+        state.storage.source = "Supabase RPC";
+      }
+    } catch {}
+    return records;
+  }
+  function dataModeLabel() { return state.dataMode === "live" ? "Live · Supabase" : "Preview · demo"; }
   function effectiveOffline() { return state.offlineSim || !navigator.onLine; }
   function filteredRecords() {
     const q = state.filters.q.toLowerCase().trim();
@@ -603,12 +689,14 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
 
   function renderHealth() {
     const s = state.storage; const used = s.dbUsedMB, limit = s.dbLimitMB, p = pct(used, limit);
-    $("#health-time").textContent = fmtTime(new Date().toISOString()); $("#health-vps").textContent = effectiveOffline() ? "Offline" : "Online"; $("#health-supabase").textContent = effectiveOffline() ? "Offline" : "Online";
-    $("#health-vps").previousElementSibling.className = `status-dot ${effectiveOffline() ? "off" : "ok"}`; $("#health-supabase").previousElementSibling.className = `status-dot ${effectiveOffline() ? "off" : "ok"}`;
-    $("#health-vps-sub").textContent = effectiveOffline() ? "cache fallback" : "last check " + fmtTime(new Date().toISOString()); $("#health-supabase-sub").textContent = effectiveOffline() ? "local cache" : "foolgen-staging";
+    $("#health-time").textContent = fmtTime(new Date().toISOString());
+    const vpsKnown = false; const vpsLabel = state.dataMode === "live" ? "Unverified" : effectiveOffline() ? "Offline" : "Demo";
+    $("#health-vps").textContent = vpsLabel; $("#health-supabase").textContent = effectiveOffline() ? "Offline" : state.dataMode === "live" ? "Online" : "Demo";
+    $("#health-vps").previousElementSibling.className = `status-dot ${vpsKnown ? "ok" : "warn"}`; $("#health-supabase").previousElementSibling.className = `status-dot ${effectiveOffline() ? "off" : "ok"}`;
+    $("#health-vps-sub").textContent = state.dataMode === "live" ? "VPS endpoint belum diatur" : "demo status"; $("#health-supabase-sub").textContent = effectiveOffline() ? "local cache" : "foolgen-staging";
     $("#health-sync").textContent = fmtTime(state.lastSync); $("#health-sync-sub").textContent = `${nf.format(state.syncReceived)} received`; $("#health-storage").textContent = `${p}%`; $("#health-storage-sub").textContent = `${used.toFixed(1)} MB / ${limit} MB`; $("#health-storage-pct").textContent = `${p}%`; $("#health-storage-bar").style.width = `${Math.min(100, p)}%`; $("#health-storage-detail").textContent = `${used.toFixed(1)} MB used · ${(limit - used).toFixed(1)} MB left`;
-    const dot = $("#sync-chip .status-dot"); dot.className = `status-dot ${effectiveOffline() ? "off" : "ok"}`; $("#sync-chip-text").textContent = effectiveOffline() ? "Offline · cache" : "Live · demo";
-    $("#side-vps").textContent = effectiveOffline() ? "Offline" : "Online"; $("#side-supabase").textContent = effectiveOffline() ? "Offline" : "Online";
+    const dot = $("#sync-chip .status-dot"); dot.className = `status-dot ${effectiveOffline() ? "off" : "ok"}`; $("#sync-chip-text").textContent = effectiveOffline() ? "Offline · cache" : dataModeLabel();
+    $("#side-vps").textContent = effectiveOffline() ? "Offline" : state.dataMode === "live" ? "N/A" : "Demo"; $("#side-supabase").textContent = effectiveOffline() ? "Offline" : state.dataMode === "live" ? "Online" : "Demo";
   }
 
   function renderGrowthChart() {
@@ -663,7 +751,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
 
   function renderRecent() {
     const rows = filteredRecords().slice(0, 6);
-    $("#recent-body").innerHTML = rows.length ? rows.map(r => `<tr><td class="account">${esc(r.username)}<span class="sub">${esc(r.id)}</span></td><td><span class="pill ${statusClass(r.status)}" data-status="${esc(r.status)}">${esc(statusLabel(r.status))}</span></td><td>${esc(r.device)}</td><td><span class="tiny-mono">${esc(r.apk)}</span></td><td class="muted">${fmtShort(r.date)} · ${fmtTime(r.createdAt)}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">Tidak ada data pada filter ini.</td></tr>`;
+    $("#recent-body").innerHTML = rows.length ? rows.map(r => `<tr><td class="account">${esc(r.isLive ? r.id : r.username)}${r.isLive ? "" : `<span class="sub">${esc(r.id)}</span>`}</td><td><span class="pill ${statusClass(r.status)}" data-status="${esc(r.status)}">${esc(statusLabel(r.status))}</span></td><td>${esc(r.device)}</td><td><span class="tiny-mono">${esc(r.apk)}</span></td><td class="muted">${fmtShort(r.date)} · ${fmtTime(r.createdAt)}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">Tidak ada data pada filter ini.</td></tr>`;
   }
 
   function renderRecords() {
@@ -672,7 +760,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     $("#records-total-pill").textContent = `${nf.format(total)} records`;
     $("#records-summary").textContent = `${nf.format(total)} record · filter aktif · ${fmtDate(state.filters.from)} — ${fmtDate(state.filters.to)}`;
     $("#page-info").textContent = `${total ? start + 1 : 0}–${Math.min(start + state.pageSize, total)} / ${nf.format(total)}`;
-    $("#records-body").innerHTML = pageRows.length ? pageRows.map(r => `<tr><td class="check-col"><input type="checkbox" data-id="${esc(r.id)}" ${state.selected.has(r.id) ? "checked" : ""} aria-label="Pilih ${esc(r.username)}"></td><td class="account">${esc(r.username)}<span class="sub">${esc(r.id)}</span></td><td><span class="pill ${statusClass(r.status)}" data-status="${esc(r.status)}">${esc(statusLabel(r.status))}</span></td><td>${esc(r.device)}</td><td><span class="tiny-mono">${esc(r.apk)}</span></td><td>${esc(r.region)}</td><td class="muted">${esc(r.source)}</td><td class="muted">${fmtShort(r.date)} · ${fmtTime(r.createdAt)}</td></tr>`).join("") : `<tr><td colspan="8"></td></tr>`;
+    $("#records-body").innerHTML = pageRows.length ? pageRows.map(r => `<tr><td class="check-col"><input type="checkbox" data-id="${esc(r.id)}" ${state.selected.has(r.id) ? "checked" : ""} aria-label="Pilih ${esc(r.username)}"></td><td class="account">${esc(r.isLive ? r.id : r.username)}${r.isLive ? "" : `<span class="sub">${esc(r.id)}</span>`}</td><td><span class="pill ${statusClass(r.status)}" data-status="${esc(r.status)}">${esc(statusLabel(r.status))}</span></td><td>${esc(r.device)}</td><td><span class="tiny-mono">${esc(r.apk)}</span></td><td>${esc(r.region)}</td><td class="muted">${esc(r.source)}</td><td class="muted">${fmtShort(r.date)} · ${fmtTime(r.createdAt)}</td></tr>`).join("") : `<tr><td colspan="8"></td></tr>`;
     $("#records-empty").hidden = rows.length > 0; $("#page-prev").disabled = state.pageNo <= 1; $("#page-next").disabled = state.pageNo >= pages;
     const visible = pageRows.map(r => r.id); $("#select-page").checked = visible.length > 0 && visible.every(id => state.selected.has(id)); $("#select-page").indeterminate = !$("#select-page").checked && visible.some(id => state.selected.has(id));
     $$("#records-body input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => { cb.checked ? state.selected.add(cb.dataset.id) : state.selected.delete(cb.dataset.id); updateSelection(); }));
@@ -689,11 +777,25 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
   function resetFilters() { state.filters = { ...state.filters, q: "", from: DEMO.records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"), to: DEMO.records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01"), status: "", device: "", apk: "" }; state.selected.clear(); state.pageNo = 1; syncFilterControls(); renderRecords(); }
   function syncFilterControls() { $("#f-q").value = state.filters.q; $("#f-from").value = state.filters.from; $("#f-to").value = state.filters.to; $("#f-status").value = state.filters.status; $("#f-device").value = state.filters.device; $("#f-apk").value = state.filters.apk; }
 
+  async function downloadUpcVault() {
+    const session = getSession();
+    if (!session?.access_token) { openAdminModal(); return; }
+    const view = CONFIG.upcView || "exaud_rich_upc";
+    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${encodeURIComponent(view)}?select=id,username,password_enc,cookie_enc,status,device,apk,created_at,last_updated&limit=5000`, { headers: supabaseHeaders(session), cache: "no-store" });
+    if (!r.ok) { notify("UPC vault gagal", `HTTP ${r.status}`, "error"); return; }
+    const rows = await r.json();
+    if (!Array.isArray(rows) || !rows.length) { notify("UPC vault kosong", "Tidak ada baris SUCCESS.", "warn"); return; }
+    const text = rows.map(row => JSON.stringify(row)).join("\n") + "\n";
+    const blob = new Blob([text], { type: "application/x-ndjson;charset=utf-8" });
+    const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `EXAUD-UPC-${todayISO()}.jsonl`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify("UPC vault diunduh", `${rows.length} record terenkripsi · jangan bagikan`, "warn");
+  }
   function download(rows, format, scope) {
     if (!rows.length) { notify("Tidak ada data", "Filter tidak menghasilkan record.", "warn"); return; }
+    notify("Menyiapkan download", `${nf.format(rows.length)} record · ${format.toUpperCase()}`, "ok");
     const stamp = `${rows.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31")}_${rows.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01")}`;
     const scopeLabel = scope.startsWith("date-") ? "daily" : scope.startsWith("range-") ? "range" : scope;
-    const name = `EXAUD-RICH-DEMO_${stamp}_${scopeLabel}.${format}`;
+    const from = rows.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"); const to = rows.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01"); const datePart = from === to ? from : `${from}_${to}`; const suffix = scope === "selected" ? "-SELECTED" : ""; const name = `EXAUD-${datePart}${suffix}.${format}`;
     const cols = ["id", "username", "status", "date", "device", "apk", "region", "source"];
     let text;
     if (format === "csv") { text = cols.join(",") + "\r\n" + rows.map(r => cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n"); }
@@ -739,17 +841,28 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
 
   function renderSync() {
     const offline = effectiveOffline(); const received = state.syncReceived, pending = state.syncPending, failed = state.syncFailed;
-    $("#sync-vps-text").textContent = offline ? "Offline" : "Online"; $("#sync-db-text").textContent = offline ? "Offline" : "Online"; $("#sync-vps-dot").className = `status-dot ${offline ? "off" : "ok"}`; $("#sync-db-dot").className = `status-dot ${offline ? "off" : "ok"}`; $("#sync-vps-sub").textContent = offline ? "cache fallback aktif" : "endpoint terjaga"; $("#sync-last").textContent = fmtTime(state.lastSync); $("#sync-last-sub").textContent = `${fmtDate(state.lastSync.slice(0, 10))} · ${nf.format(received)} received`; $("#sync-pending-count").textContent = pending; $("#sync-fail-count").textContent = `${nf.format(failed)} failed`; $("#sync-mode-tag").textContent = offline ? "OFFLINE" : "ONLINE";
+    const vpsKnown = false; $("#sync-vps-text").textContent = offline ? "Offline" : state.dataMode === "live" ? "Unverified" : "Demo"; $("#sync-db-text").textContent = offline ? "Offline" : state.dataMode === "live" ? "Online" : "Demo"; $("#sync-vps-dot").className = `status-dot ${vpsKnown ? "ok" : "warn"}`; $("#sync-db-dot").className = `status-dot ${offline ? "off" : "ok"}`; $("#sync-vps-sub").textContent = state.dataMode === "live" ? "VPS endpoint belum diatur" : "demo status"; $("#sync-last").textContent = fmtTime(state.lastSync); $("#sync-last-sub").textContent = `${fmtDate(state.lastSync.slice(0, 10))} · ${nf.format(received)} received`; $("#sync-pending-count").textContent = pending; $("#sync-fail-count").textContent = `${nf.format(failed)} failed`; $("#sync-mode-tag").textContent = offline ? "OFFLINE" : (state.dataMode === "live" ? "LIVE" : "DEMO");
     const timeline = state.syncEvents.length ? state.syncEvents : [{ title: "Preview boot", message: "Demo snapshot loaded from local bundle", time: new Date().toISOString(), type: "check" }, { title: "Last sync", message: `${nf.format(received)} reports received · idempotent`, time: state.lastSync, type: "sync" }];
     $("#sync-timeline").innerHTML = timeline.slice(0, 6).map(e => `<div class="timeline-item"><span class="t-icon"><svg><use href="#i-${e.type || "check"}"/></svg></span><div><b>${esc(e.title)}</b><p>${esc(e.message)}</p></div><time>${fmtTime(e.time)}</time></div>`).join("");
-    $("#offline-toggle").checked = state.offlineSim; $("#offline-banner").hidden = !offline; $("#sync-chip-text").textContent = offline ? "Offline · cache" : "Live · demo"; $("#sync-chip .status-dot").className = `status-dot ${offline ? "off" : "ok"}`;
-    $("#side-vps").textContent = offline ? "Offline" : "Online"; $("#side-supabase").textContent = offline ? "Offline" : "Online"; $("#health-vps").textContent = offline ? "Offline" : "Online"; $("#health-supabase").textContent = offline ? "Offline" : "Online";
+    $("#offline-toggle").checked = state.offlineSim; $("#offline-banner").hidden = !offline; $("#sync-chip-text").textContent = offline ? "Offline · cache" : dataModeLabel(); $("#sync-chip .status-dot").className = `status-dot ${offline ? "off" : "ok"}`;
+    $("#side-vps").textContent = offline ? "Offline" : state.dataMode === "live" ? "N/A" : "Demo"; $("#side-supabase").textContent = offline ? "Offline" : state.dataMode === "live" ? "Online" : "Demo"; $("#health-vps").textContent = offline ? "Offline" : state.dataMode === "live" ? "Unverified" : "Demo"; $("#health-supabase").textContent = offline ? "Offline" : state.dataMode === "live" ? "Online" : "Demo";
   }
   function addSyncEvent(title, message, type = "check") { state.syncEvents.unshift({ title, message, type, time: new Date().toISOString() }); renderSync(); }
   function setOffline(on) { state.offlineSim = on; if (on) { addSyncEvent("Offline simulation", "Data terakhir dibaca dari cache lokal; antrean ditahan.", "alert"); notify("Mode offline", "Snapshot cache tetap dapat diakses.", "warn"); } else { addSyncEvent("Connection restored", "Sync replay idempotent siap dijalankan.", "sync"); notify("Koneksi kembali", "Antrean siap dipulihkan.", "ok"); } renderOverview(); renderSync(); }
   function replayPending() { if (effectiveOffline()) return notify("Masih offline", "Matikan simulasi offline sebelum replay.", "warn"); if (!state.syncPending) return notify("Tidak ada antrean", "Semua laporan sudah tersinkron.", "ok"); const n = state.syncPending; state.syncPending = 0; state.syncReceived += n; state.lastSync = new Date().toISOString(); addSyncEvent("Pending replay", `${n} laporan dipulihkan tanpa duplikasi.`, "sync"); notify("Replay selesai", `${n} laporan dipulihkan.`, "ok"); renderOverview(); renderSync(); }
   function refreshSignal() { if (state.refreshing) return; state.refreshing = true; $("#refresh-btn").style.transform = "rotate(180deg)"; state.lastSync = new Date().toISOString(); setTimeout(() => { state.refreshing = false; $("#refresh-btn").style.transform = ""; renderOverview(); renderRecords(); renderSync(); notify("Signal refreshed", "Snapshot demo dan cache lokal diperbarui.", "ok"); }, 500); }
 
+  function openAdminModal() {
+    const session = getSession();
+    if (session?.access_token && state.dataMode === "live") {
+      openModal(`<div class="overline">ADMIN SESSION</div><h2>Supabase live</h2><p>Masuk sebagai <b>${esc(session.email || "admin")}</b>. Data yang ditampilkan adalah view metadata non-rahasia.</p><button class="btn ghost" id="admin-signout">Sign out</button><button class="btn primary" data-close-modal>Tutup</button>`);
+      setTimeout(() => { const b = $("#admin-signout"); if (b) b.onclick = () => { closeModal(); signOutLive(); }; }, 0);
+      return;
+    }
+    if (!supabaseConfigured()) return openModal(`<div class="overline">ADMIN SURFACE</div><h2>Supabase belum dikonfigurasi</h2><p>Isi <code>supabaseUrl</code> dan publishable key di konfigurasi publik. Jangan memakai service_role di frontend.</p><button class="btn primary" data-close-modal>Tutup</button>`);
+    openModal(`<div class="overline">ADMIN ACCESS</div><h2>Masuk ke live reporting</h2><p>Gunakan akun admin Supabase yang sudah diberi role <code>exaud_admin</code>. Password tidak disimpan di browser; hanya access token sesi.</p><form id="admin-login-form"><label class="field"><span>Email</span><input id="admin-email" type="email" autocomplete="username" required></label><label class="field"><span>Password</span><input id="admin-password" type="password" autocomplete="current-password" required></label><div class="err" id="admin-err"></div><button class="btn primary" type="submit">Sign in</button></form>`);
+    setTimeout(() => { const f = $("#admin-login-form"); if (f) f.onsubmit = async e => { e.preventDefault(); const err = $("#admin-err"); err.textContent = ""; try { await signInLive($("#admin-email").value.trim(), $("#admin-password").value); await loadLiveData(); closeModal(); initControls(); renderOverview(); renderRecords(); renderStorage(); renderSync(); notify("Live reporting aktif", `${state.records.length} record dari Supabase.`, "ok"); } catch (ex) { err.textContent = ex.message === "AUTH_REQUIRED" ? "Sesi tidak valid. Sign in ulang." : ex.message === "NO_LIVE_ROWS" ? "Tidak ada baris live pada view." : "Login/RLS gagal: " + ex.message; } }; }, 0);
+  }
   function initControls() {
     $("#f-device").innerHTML = `<option value="">Semua device</option>` + [...new Set(state.records.map(r => r.device))].sort().map(d => `<option>${esc(d)}</option>`).join("");
     $("#f-apk").innerHTML = `<option value="">Semua APK</option>` + [...new Set(state.records.map(r => r.apk))].sort().map(a => `<option>${esc(a)}</option>`).join("");
@@ -764,7 +877,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     $("#refresh-btn").onclick = refreshSignal; $("#hero-refresh").onclick = refreshSignal;
     $("#bell-btn").onclick = e => { e.stopPropagation(); $("#notif-popover").hidden = !$("#notif-popover").hidden; }; $("#clear-notif").onclick = () => { state.notifications = []; save(NOTIF_KEY, []); renderNotifications(); };
     document.addEventListener("click", e => { if (!e.target.closest(".notif-popover") && !e.target.closest("#bell-btn")) $("#notif-popover").hidden = true; });
-    $("#avatar-btn").onclick = () => openModal(`<div class="overline">ADMIN SURFACE</div><h2>Preview access</h2><p>Mode ini adalah <b>DEMO / PREVIEW</b>. Tidak ada autentikasi produksi yang diaktifkan dan tidak ada data sensitif yang dimuat.</p><p>Untuk go-live: aktifkan Supabase Auth (admin), RLS pada view metadata, HTTPS, dan endpoint sync dengan token server-side.</p><button class="btn primary" data-close-modal>Kembali ke dashboard</button>`);
+    $("#avatar-btn").onclick = openAdminModal;
     document.addEventListener("click", e => { if (e.target.closest("[data-close-modal]")) closeModal(); });
     $("#range-tabs").addEventListener("click", e => { const b = e.target.closest("button[data-days]"); if (!b) return; state.chartDays = Number(b.dataset.days); $$("#range-tabs button").forEach(x => x.classList.toggle("active", x === b)); renderGrowthChart(); });
     $("#cal-prev").onclick = () => { const d = new Date(`${state.calMonth}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - 1); state.calMonth = d.toISOString().slice(0, 7); renderCalendar(); }; $("#cal-next").onclick = () => { const d = new Date(`${state.calMonth}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + 1); state.calMonth = d.toISOString().slice(0, 7); renderCalendar(); }; $("#cal-today").onclick = () => selectDate(todayISO()); $("#cal-records").onclick = () => { state.filters.from = state.selectedDate; state.filters.to = state.selectedDate; state.selected.clear(); state.pageNo = 1; syncFilterControls(); gotoPage("records"); renderRecords(); };
@@ -776,6 +889,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     $("#sel-all-filtered").onclick = () => { filteredRecords().forEach(r => state.selected.add(r.id)); renderRecords(); notify("Selection updated", `${state.selected.size} record dipilih.`, "ok"); };
     $("#sel-clear").onclick = () => { state.selected.clear(); renderRecords(); }; $("#sel-export").onclick = () => download(selectedRows(), "csv", "selected");
     $("#records-export-filtered").onclick = () => download(filteredRecords(), "csv", "filtered");
+    $("#upc-download").onclick = downloadUpcVault;
     $("#d-selected-btn").onclick = () => download(selectedRows(), $("#d-format").value, "selected"); $("#d-date-btn").onclick = () => download(rowsForDate($("#d-date").value || todayISO()), $("#d-format").value, `date-${$("#d-date").value || todayISO()}`); $("#d-range-btn").onclick = () => download(rowsForRange($("#d-from").value, $("#d-to").value).filter(r => !state.filters.status || r.status === state.filters.status), $("#d-range-format").value, `range-${$("#d-from").value}_${$("#d-to").value}`); $("#d-filtered-btn").onclick = () => download(filteredRecords(), $("#d-range-format").value, "filtered");
     $$("[data-preset]").forEach(b => b.onclick = () => { const map = { today: [todayISO(), todayISO()], yesterday: [addDays(todayISO(), -1), addDays(todayISO(), -1)], week: [addDays(todayISO(), -6), todayISO()], month: [`${monthKey(todayISO())}-01`, todayISO()] }; const [from, to] = map[b.dataset.preset]; download(rowsForRange(from, to), b.dataset.preset === "week" ? "txt" : "csv", `preset-${b.dataset.preset}`); });
     $("#storage-refresh").onclick = () => { state.storage.checkedAt = new Date().toISOString(); renderStorage(); renderHealth(); notify("Storage check", "Baseline demo diperbarui.", "ok"); };
@@ -791,6 +905,9 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     state.backups = load(BACKUP_KEY, []); state.notifications = state.notifications.slice(0, 20);
     const prefs = load(PREFS_KEY, {}); state.compact = !!prefs.compact; state.reducedMotion = !!prefs.reducedMotion;
     const cache = load(CACHE_KEY, null); if (cache && Array.isArray(cache.records) && cache.records.length) state.records = cache.records; else state.records = DEMO.records.slice();
+    if (CONFIG.mode !== "demo" && getSession()?.access_token) {
+      try { await loadLiveData(); } catch (ex) { state.dataMode = "demo"; state.liveError = ex.message; }
+    }
     const min = state.records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"); const max = state.records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01");
     state.filters.from = min; state.filters.to = max; state.filters.q = ""; state.filters.status = ""; state.filters.device = ""; state.filters.apk = "";
     state.calMonth = monthKey(todayISO()); state.selectedDate = todayISO();
