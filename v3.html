@@ -379,6 +379,7 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
           <label class="field"><span>Dari</span><input id="f-from" type="date"></label>
           <label class="field"><span>Sampai</span><input id="f-to" type="date"></label>
           <label class="field"><span>Status</span><select id="f-status"><option value="">Semua status</option><option>SUCCESS</option><option>FAILED</option><option>PENDING</option><option>NEEDS_OPERATOR</option></select></label>
+          <label class="field"><span>Download</span><select id="f-downloaded"><option value="">Semua download</option><option value="no">Belum didownload</option><option value="yes">Sudah didownload</option></select></label>
           <label class="field"><span>Device</span><select id="f-device"><option value="">Semua device</option></select></label>
           <label class="field"><span>APK</span><select id="f-apk"><option value="">Semua APK</option></select></label>
           <button class="btn ghost" id="f-reset">Reset</button>
@@ -399,7 +400,7 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
         </div>
         <article class="panel upc-vault-card reveal">
           <div><div class="overline">ENCRYPTED VAULT</div><h2>UPC vault</h2><p>Admin-only. Username dan payload password/cookie terenkripsi; tidak ada plaintext di halaman publik.</p></div>
-          <div class="upc-actions"><button class="btn primary" id="upc-download"><svg><use href="#i-lock"/></svg><span>Download encrypted UPC</span></button><button class="btn ghost" id="upc-plaintext"><svg><use href="#i-download"/></svg><span>Download TXT plaintext</span></button><small id="upc-note">Admin only · plaintext untuk akun milikmu. Jangan bagikan file.</small></div>
+          <div class="upc-actions"><button class="btn primary" id="upc-download"><svg><use href="#i-lock"/></svg><span>Download encrypted UPC</span></button><button class="btn ghost" id="upc-plaintext"><svg><use href="#i-download"/></svg><span>Download TXT plaintext</span></button><button class="btn ghost" id="upc-plaintext-new"><svg><use href="#i-download"/></svg><span>TXT belum diunduh</span></button><small id="upc-note">Admin only · plaintext untuk akun milikmu. Jangan bagikan file.</small></div>
         </article>
         <article class="panel quick-export reveal"><div><div class="overline">QUICK ACCESS</div><h2>Recent export presets</h2><p class="muted">Gunakan preset untuk mempercepat pekerjaan operator.</p></div><div class="preset-row"><button class="preset" data-preset="today">Hari ini <span>CSV</span></button><button class="preset" data-preset="yesterday">Kemarin <span>CSV</span></button><button class="preset" data-preset="week">7 hari <span>TXT</span></button><button class="preset" data-preset="month">Bulan ini <span>CSV</span></button></div></article>
       </section>
@@ -495,7 +496,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
   const state = {
     records: DEMO.records.slice(),
     page: "overview",
-    filters: { q: "", from: DEMO.records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"), to: DEMO.records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01"), status: "", device: "", apk: "" },
+    filters: { q: "", from: DEMO.records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"), to: DEMO.records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01"), status: "", device: "", apk: "", downloaded: "" },
     pageNo: 1,
     pageSize: 12,
     selected: new Set(),
@@ -568,7 +569,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     const session = getSession();
     if (!session?.access_token) throw new Error("AUTH_REQUIRED");
     const view = CONFIG.dashboardView || "exaud_rich_metadata";
-    const url = `${CONFIG.supabaseUrl}/rest/v1/${encodeURIComponent(view)}?select=record_id,created_at,status,device,apk,last_updated&order=created_at.desc&limit=5000`;
+    const url = `${CONFIG.supabaseUrl}/rest/v1/${encodeURIComponent(view)}?select=record_id,created_at,status,device,apk,last_updated,downloaded&order=created_at.desc&limit=5000`;
     const r = await fetch(url, { headers: supabaseHeaders(session), cache: "no-store" });
     if (!r.ok) throw new Error(`SUPABASE_${r.status}`);
     const rows = await r.json();
@@ -582,6 +583,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
       createdAt: row.created_at,
       device: row.device || "—",
       apk: row.apk || "—",
+      downloaded: row.downloaded === true,
       region: "—",
       source: "Supabase",
       synced: true,
@@ -622,7 +624,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
       if (state.filters.to && r.date > state.filters.to) return false;
       if (state.filters.status && r.status !== state.filters.status) return false;
       if (state.filters.device && r.device !== state.filters.device) return false;
-      if (state.filters.apk && r.apk !== state.filters.apk) return false;
+      if (state.filters.apk && r.apk !== state.filters.apk) return false; if (state.filters.downloaded === "yes" && !r.downloaded) return false; if (state.filters.downloaded === "no" && r.downloaded) return false;
       if (q && !`${r.username} ${r.region} ${r.device} ${r.apk} ${r.status}`.toLowerCase().includes(q)) return false;
       return true;
     }).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -751,7 +753,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
 
   function renderRecent() {
     const rows = filteredRecords().slice(0, 6);
-    $("#recent-body").innerHTML = rows.length ? rows.map(r => `<tr><td class="account">${esc(r.isLive ? r.id : r.username)}${r.isLive ? "" : `<span class="sub">${esc(r.id)}</span>`}</td><td><span class="pill ${statusClass(r.status)}" data-status="${esc(r.status)}">${esc(statusLabel(r.status))}</span></td><td>${esc(r.device)}</td><td><span class="tiny-mono">${esc(r.apk)}</span></td><td class="muted">${fmtShort(r.date)} · ${fmtTime(r.createdAt)}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">Tidak ada data pada filter ini.</td></tr>`;
+    $("#recent-body").innerHTML = rows.length ? rows.map(r => `<tr><td class="account">${esc(r.isLive ? r.id : r.username)}${r.isLive ? `<span class="sub">${r.downloaded ? "sudah diunduh" : "belum diunduh"}</span>` : `<span class="sub">${esc(r.id)}</span>`}</td><td><span class="pill ${statusClass(r.status)}" data-status="${esc(r.status)}">${esc(statusLabel(r.status))}</span></td><td>${esc(r.device)}</td><td><span class="tiny-mono">${esc(r.apk)}</span></td><td class="muted">${fmtShort(r.date)} · ${fmtTime(r.createdAt)}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">Tidak ada data pada filter ini.</td></tr>`;
   }
 
   function renderRecords() {
@@ -774,8 +776,8 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     const s = $("#records-body"); // no-op, keep table state in DOM
     $("#records-total-pill").textContent = `${nf.format(filteredRecords().length)} records`;
   }
-  function resetFilters() { state.filters = { ...state.filters, q: "", from: DEMO.records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"), to: DEMO.records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01"), status: "", device: "", apk: "" }; state.selected.clear(); state.pageNo = 1; syncFilterControls(); renderRecords(); }
-  function syncFilterControls() { $("#f-q").value = state.filters.q; $("#f-from").value = state.filters.from; $("#f-to").value = state.filters.to; $("#f-status").value = state.filters.status; $("#f-device").value = state.filters.device; $("#f-apk").value = state.filters.apk; }
+  function resetFilters() { state.filters = { ...state.filters, q: "", from: DEMO.records.reduce((a, r) => r.date < a ? r.date : a, "9999-12-31"), to: DEMO.records.reduce((a, r) => r.date > a ? r.date : a, "0000-01-01"), status: "", device: "", apk: "", downloaded: "" }; state.selected.clear(); state.pageNo = 1; syncFilterControls(); renderRecords(); }
+  function syncFilterControls() { $("#f-q").value = state.filters.q; $("#f-from").value = state.filters.from; $("#f-to").value = state.filters.to; $("#f-status").value = state.filters.status; $("#f-device").value = state.filters.device; $("#f-apk").value = state.filters.apk; $("#f-downloaded").value = state.filters.downloaded; }
 
   async function downloadUpcVault() {
     const session = getSession();
@@ -790,12 +792,13 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `EXAUD-UPC-${todayISO()}.jsonl`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("UPC vault diunduh", `${rows.length} record terenkripsi · jangan bagikan`, "warn");
   }
-  async function downloadUpcPlaintext() {
+  async function downloadUpcPlaintext(onlyNew = false) {
     const session = getSession();
     if (!session?.access_token) { openAdminModal(); return; }
-    notify("Menyiapkan UPC plaintext", "Mendekripsi di server, bukan di browser...", "ok");
+    notify("Menyiapkan UPC plaintext", onlyNew ? "Hanya akun yang belum diunduh..." : "Mendekripsi semua akun di server...", "ok");
     try {
-      const r = await fetch(`${CONFIG.supabaseUrl}/functions/v1/exaud-upc-plaintext`, {
+      const endpoint = `${CONFIG.supabaseUrl}/functions/v1/exaud-upc-plaintext${onlyNew ? "?new=1" : ""}`;
+      const r = await fetch(endpoint, {
         headers: supabaseHeaders(session), cache: "no-store"
       });
       if (!r.ok) { notify("UPC plaintext gagal", `HTTP ${r.status}`, "error"); return; }
@@ -808,7 +811,9 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
       const a = document.createElement("a"); a.href = objectUrl; a.download = filename;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-      notify("UPC plaintext diunduh", `${filename} · jangan bagikan file ini`, "warn");
+      state.records.forEach(r => { if (r.status === "SUCCESS") r.downloaded = true; });
+      renderRecords();
+      notify("UPC plaintext diunduh", `${filename} · ${onlyNew ? "hanya yang belum diunduh" : "semua akun"} · jangan bagikan file ini`, "warn");
     } catch {
       notify("UPC plaintext gagal", "Koneksi ke server gagal.", "error");
     }
@@ -904,15 +909,15 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     document.addEventListener("click", e => { if (e.target.closest("[data-close-modal]")) closeModal(); });
     $("#range-tabs").addEventListener("click", e => { const b = e.target.closest("button[data-days]"); if (!b) return; state.chartDays = Number(b.dataset.days); $$("#range-tabs button").forEach(x => x.classList.toggle("active", x === b)); renderGrowthChart(); });
     $("#cal-prev").onclick = () => { const d = new Date(`${state.calMonth}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - 1); state.calMonth = d.toISOString().slice(0, 7); renderCalendar(); }; $("#cal-next").onclick = () => { const d = new Date(`${state.calMonth}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + 1); state.calMonth = d.toISOString().slice(0, 7); renderCalendar(); }; $("#cal-today").onclick = () => selectDate(todayISO()); $("#cal-records").onclick = () => { state.filters.from = state.selectedDate; state.filters.to = state.selectedDate; state.selected.clear(); state.pageNo = 1; syncFilterControls(); gotoPage("records"); renderRecords(); };
-    const onFilter = () => { state.filters = { q: $("#f-q").value, from: $("#f-from").value, to: $("#f-to").value, status: $("#f-status").value, device: $("#f-device").value, apk: $("#f-apk").value }; state.selected.clear(); state.pageNo = 1; renderRecords(); };
-    ["f-q", "f-from", "f-to", "f-status", "f-device", "f-apk"].forEach(id => { const el = $("#" + id); el.addEventListener(id === "f-q" ? "input" : "change", onFilter); });
+    const onFilter = () => { state.filters = { q: $("#f-q").value, from: $("#f-from").value, to: $("#f-to").value, status: $("#f-status").value, device: $("#f-device").value, apk: $("#f-apk").value, downloaded: $("#f-downloaded").value }; state.selected.clear(); state.pageNo = 1; renderRecords(); };
+    ["f-q", "f-from", "f-to", "f-status", "f-device", "f-apk", "f-downloaded"].forEach(id => { const el = $("#" + id); el.addEventListener(id === "f-q" ? "input" : "change", onFilter); });
     $("#f-reset").onclick = resetFilters; $("#empty-reset").onclick = resetFilters;
     $("#page-size").onchange = () => { state.pageSize = Number($("#page-size").value); state.pageNo = 1; renderRecords(); }; $("#page-prev").onclick = () => { if (state.pageNo > 1) { state.pageNo--; renderRecords(); } }; $("#page-next").onclick = () => { const pages = Math.ceil(filteredRecords().length / state.pageSize); if (state.pageNo < pages) { state.pageNo++; renderRecords(); } };
     $("#select-page").onchange = e => { const rows = filteredRecords().slice((state.pageNo - 1) * state.pageSize, state.pageNo * state.pageSize); rows.forEach(r => e.target.checked ? state.selected.add(r.id) : state.selected.delete(r.id)); renderRecords(); };
     $("#sel-all-filtered").onclick = () => { filteredRecords().forEach(r => state.selected.add(r.id)); renderRecords(); notify("Selection updated", `${state.selected.size} record dipilih.`, "ok"); };
     $("#sel-clear").onclick = () => { state.selected.clear(); renderRecords(); }; $("#sel-export").onclick = () => download(selectedRows(), "csv", "selected");
     $("#records-export-filtered").onclick = () => download(filteredRecords(), "csv", "filtered");
-    $("#upc-download").onclick = downloadUpcVault; $("#upc-plaintext").onclick = downloadUpcPlaintext;
+    $("#upc-download").onclick = downloadUpcVault; $("#upc-plaintext").onclick = () => downloadUpcPlaintext(false); $("#upc-plaintext-new").onclick = () => downloadUpcPlaintext(true);
     $("#d-selected-btn").onclick = () => download(selectedRows(), $("#d-format").value, "selected"); $("#d-date-btn").onclick = () => download(rowsForDate($("#d-date").value || todayISO()), $("#d-format").value, `date-${$("#d-date").value || todayISO()}`); $("#d-range-btn").onclick = () => download(rowsForRange($("#d-from").value, $("#d-to").value).filter(r => !state.filters.status || r.status === state.filters.status), $("#d-range-format").value, `range-${$("#d-from").value}_${$("#d-to").value}`); $("#d-filtered-btn").onclick = () => download(filteredRecords(), $("#d-range-format").value, "filtered");
     $$("[data-preset]").forEach(b => b.onclick = () => { const map = { today: [todayISO(), todayISO()], yesterday: [addDays(todayISO(), -1), addDays(todayISO(), -1)], week: [addDays(todayISO(), -6), todayISO()], month: [`${monthKey(todayISO())}-01`, todayISO()] }; const [from, to] = map[b.dataset.preset]; download(rowsForRange(from, to), b.dataset.preset === "week" ? "txt" : "csv", `preset-${b.dataset.preset}`); });
     $("#storage-refresh").onclick = () => { state.storage.checkedAt = new Date().toISOString(); renderStorage(); renderHealth(); notify("Storage check", "Baseline demo diperbarui.", "ok"); };
