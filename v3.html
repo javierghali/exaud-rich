@@ -399,7 +399,7 @@ h3{font:500 19px var(--display);margin:4px 0 2px;letter-spacing:-.02em}
         </div>
         <article class="panel upc-vault-card reveal">
           <div><div class="overline">ENCRYPTED VAULT</div><h2>UPC vault</h2><p>Admin-only. Username dan payload password/cookie terenkripsi; tidak ada plaintext di halaman publik.</p></div>
-          <div class="upc-actions"><button class="btn primary" id="upc-download"><svg><use href="#i-lock"/></svg><span>Download encrypted UPC</span></button><small id="upc-note">Login admin diperlukan.</small></div>
+          <div class="upc-actions"><button class="btn primary" id="upc-download"><svg><use href="#i-lock"/></svg><span>Download encrypted UPC</span></button><button class="btn ghost" id="upc-plaintext"><svg><use href="#i-download"/></svg><span>Download TXT plaintext</span></button><small id="upc-note">Admin only · plaintext untuk akun milikmu. Jangan bagikan file.</small></div>
         </article>
         <article class="panel quick-export reveal"><div><div class="overline">QUICK ACCESS</div><h2>Recent export presets</h2><p class="muted">Gunakan preset untuk mempercepat pekerjaan operator.</p></div><div class="preset-row"><button class="preset" data-preset="today">Hari ini <span>CSV</span></button><button class="preset" data-preset="yesterday">Kemarin <span>CSV</span></button><button class="preset" data-preset="week">7 hari <span>TXT</span></button><button class="preset" data-preset="month">Bulan ini <span>CSV</span></button></div></article>
       </section>
@@ -790,6 +790,29 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `EXAUD-UPC-${todayISO()}.jsonl`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("UPC vault diunduh", `${rows.length} record terenkripsi · jangan bagikan`, "warn");
   }
+  async function downloadUpcPlaintext() {
+    const session = getSession();
+    if (!session?.access_token) { openAdminModal(); return; }
+    notify("Menyiapkan UPC plaintext", "Mendekripsi di server, bukan di browser...", "ok");
+    try {
+      const r = await fetch(`${CONFIG.supabaseUrl}/functions/v1/exaud-upc-plaintext`, {
+        headers: supabaseHeaders(session), cache: "no-store"
+      });
+      if (!r.ok) { notify("UPC plaintext gagal", `HTTP ${r.status}`, "error"); return; }
+      const blob = await r.blob();
+      if (!blob.size) { notify("UPC plaintext gagal", "File kosong.", "error"); return; }
+      const disposition = r.headers.get("Content-Disposition") || "";
+      const match = disposition.match(/filename="?([^";]+)"?/i);
+      const filename = match ? match[1] : `EXAUD-UPC-${todayISO()}.txt`;
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = objectUrl; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      notify("UPC plaintext diunduh", `${filename} · jangan bagikan file ini`, "warn");
+    } catch {
+      notify("UPC plaintext gagal", "Koneksi ke server gagal.", "error");
+    }
+  }
   function download(rows, format, scope) {
     if (!rows.length) { notify("Tidak ada data", "Filter tidak menghasilkan record.", "warn"); return; }
     notify("Menyiapkan download", `${nf.format(rows.length)} record · ${format.toUpperCase()}`, "ok");
@@ -889,7 +912,7 @@ window.EXAUD_DEMO = {"name":"EXAUD RICH","version":"3.0.0-preview","environment"
     $("#sel-all-filtered").onclick = () => { filteredRecords().forEach(r => state.selected.add(r.id)); renderRecords(); notify("Selection updated", `${state.selected.size} record dipilih.`, "ok"); };
     $("#sel-clear").onclick = () => { state.selected.clear(); renderRecords(); }; $("#sel-export").onclick = () => download(selectedRows(), "csv", "selected");
     $("#records-export-filtered").onclick = () => download(filteredRecords(), "csv", "filtered");
-    $("#upc-download").onclick = downloadUpcVault;
+    $("#upc-download").onclick = downloadUpcVault; $("#upc-plaintext").onclick = downloadUpcPlaintext;
     $("#d-selected-btn").onclick = () => download(selectedRows(), $("#d-format").value, "selected"); $("#d-date-btn").onclick = () => download(rowsForDate($("#d-date").value || todayISO()), $("#d-format").value, `date-${$("#d-date").value || todayISO()}`); $("#d-range-btn").onclick = () => download(rowsForRange($("#d-from").value, $("#d-to").value).filter(r => !state.filters.status || r.status === state.filters.status), $("#d-range-format").value, `range-${$("#d-from").value}_${$("#d-to").value}`); $("#d-filtered-btn").onclick = () => download(filteredRecords(), $("#d-range-format").value, "filtered");
     $$("[data-preset]").forEach(b => b.onclick = () => { const map = { today: [todayISO(), todayISO()], yesterday: [addDays(todayISO(), -1), addDays(todayISO(), -1)], week: [addDays(todayISO(), -6), todayISO()], month: [`${monthKey(todayISO())}-01`, todayISO()] }; const [from, to] = map[b.dataset.preset]; download(rowsForRange(from, to), b.dataset.preset === "week" ? "txt" : "csv", `preset-${b.dataset.preset}`); });
     $("#storage-refresh").onclick = () => { state.storage.checkedAt = new Date().toISOString(); renderStorage(); renderHealth(); notify("Storage check", "Baseline demo diperbarui.", "ok"); };
